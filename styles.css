@@ -40,3 +40,12 @@
 .bulog-footer{position:absolute;left:22px;bottom:20px;color:#63715c;font:8px var(--mono);letter-spacing:.1em}
 .tools-wrap{margin-top:24px}
 @media(max-width:640px){.portrait-wrap{min-height:320px;padding:20px}.portrait-frame{width:min(68%,270px)}.portrait-caption{right:14px;bottom:13px;font-size:7px}.portrait-corner{font-size:7px}.bulog-flow{gap:5px}.bulog-node{min-width:0;flex:1;padding:13px 4px;font-size:8px}.bulog-arrow{font-size:14px}.bulog-tools{font-size:8px;margin-top:15px}}
+
+
+/* Professional portrait */
+.portrait-frame{background:#dfe1df;border:0}
+.portrait-frame:before,.portrait-frame:after,.portrait-orbit{display:none}
+.portrait-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 43%}
+.portrait-corner{z-index:2;color:#fff;background:rgba(28,32,29,.58);padding:7px 9px;border-radius:2px;font-size:7px;letter-spacing:.08em}
+.portrait-corner-top{top:14px;left:14px}
+.portrait-corner-bottom{right:14px;bottom:14px;left:auto}
