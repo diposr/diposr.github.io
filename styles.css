@@ -132,3 +132,50 @@
   .visual-bpis .bpis-visual-top{font-size:6px;left:9px;top:8px;padding:6px 7px}
 }
 
+
+/* Awards & recognition */
+.awards-section{background:#eeefe9}
+.awards-heading{margin-bottom:38px}
+.award-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.award-card{min-width:0}
+.award-featured{display:grid;grid-template-columns:94px minmax(0,1fr);gap:22px;align-items:start;padding:27px;background:#fafbf7;border:1px solid #d9ddd2;border-radius:4px}
+.award-mark{width:88px;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#e8eee2;border:1px solid #cbd6c2;color:#3c5b37}
+.award-mark strong{font-size:34px;line-height:1;letter-spacing:-.08em}
+.award-mark sup{font-size:12px;vertical-align:top;letter-spacing:0}
+.award-mark span{margin-top:5px;font:8px var(--mono);letter-spacing:.13em}
+.award-kicker{color:#78816d;font:8px var(--mono);letter-spacing:.11em}
+.award-content h3,.award-row h3,.certification-copy h3{margin:9px 0 8px;font-size:17px;line-height:1.35;letter-spacing:-.04em}
+.award-content p,.award-row p,.certification-copy p{margin:0;color:#6d7167;font-size:10px;line-height:1.85}
+.award-organizer{display:inline-block;margin-top:14px;color:#858a7e;font:8px var(--mono);letter-spacing:.07em}
+.award-list{margin-top:23px;border-top:1px solid #d5d9cf}
+.award-row{display:grid;grid-template-columns:42px minmax(0,1fr) 130px;gap:18px;align-items:center;padding:19px 4px;border-bottom:1px solid #d5d9cf}
+.award-rank{color:#89917f;font:10px var(--mono)}
+.award-row h3{margin:5px 0 4px;font-size:14px}
+.award-result{justify-self:end;padding:7px 10px;border:1px solid #d2d8cb;border-radius:30px;color:#526448;font:8px var(--mono);text-align:center}
+.certification-strip{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:30px;padding:21px 23px;background:#202b20;color:#f7f8f3;border-radius:4px}
+.certification-icon{width:50px;height:50px;border:1px solid #8da17b;border-radius:50%;display:grid;place-items:center;color:#c2d4b4;font:10px var(--mono);letter-spacing:.04em}
+.certification-copy .award-kicker{color:#aebe9e}
+.certification-copy h3{margin:6px 0 4px;font-size:14px}
+.certification-copy p{color:#c0c8ba}
+.certification-date{color:#aebe9e;font:8px var(--mono);letter-spacing:.1em;white-space:nowrap}
+.awards-note{margin:15px 0 0;color:#898d83;font:8px/1.7 var(--mono)}
+@media(max-width:850px){
+  .award-feature-grid{grid-template-columns:1fr}
+  .award-featured{grid-template-columns:82px minmax(0,1fr);gap:18px}
+  .award-mark{width:78px}
+}
+@media(max-width:640px){
+  .awards-section{padding-block:70px}
+  .award-featured{padding:19px 16px;grid-template-columns:62px minmax(0,1fr);gap:14px}
+  .award-mark{width:60px}
+  .award-mark strong{font-size:27px}
+  .award-mark span{font-size:7px}
+  .award-content h3{font-size:15px}
+  .award-row{grid-template-columns:26px minmax(0,1fr);gap:11px;padding:16px 0}
+  .award-result{grid-column:2;justify-self:start;margin-top:-3px}
+  .certification-strip{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:17px 14px}
+  .certification-icon{width:42px;height:42px;font-size:8px}
+  .certification-copy h3{font-size:12px}
+  .certification-date{grid-column:2;justify-self:start}
+}
+
