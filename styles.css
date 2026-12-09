@@ -179,3 +179,35 @@
   .certification-date{grid-column:2;justify-self:start}
 }
 
+
+/* Certificate gallery with original certificate previews */
+.award-featured{display:flex;flex-direction:column;align-items:stretch;gap:15px;padding:20px;background:#fafbf7;border:1px solid #d9ddd2;border-radius:4px}
+.award-certificate{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:#fff;border:1px solid #d9ddd2;border-radius:3px}
+.award-certificate img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .25s ease}
+.award-certificate:hover img{transform:scale(1.015)}
+.award-certificate>span{position:absolute;left:0;right:0;bottom:0;padding:9px 12px;background:linear-gradient(transparent,rgba(20,26,20,.82));color:#fff;font:8px var(--mono);letter-spacing:.1em;opacity:.92}
+.award-certificate-feature{aspect-ratio:4/3}
+.award-content h3{margin:8px 0 7px}
+.award-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:24px}
+.award-gallery-card{min-width:0;padding:12px;background:#fafbf7;border:1px solid #d9ddd2;border-radius:4px}
+.award-gallery-card .award-certificate{aspect-ratio:4/3}
+.award-gallery-copy{padding:13px 2px 2px}
+.award-gallery-copy h3{margin:6px 0 5px;font-size:14px;line-height:1.4;letter-spacing:-.035em}
+.award-gallery-copy p{margin:0 0 10px;color:#6d7167;font-size:10px;line-height:1.8}
+.award-gallery-copy .award-result{display:inline-block;justify-self:auto}
+.certification-strip{grid-template-columns:108px minmax(0,1fr) auto}
+.certification-thumb{display:block;aspect-ratio:4/3;overflow:hidden;background:#f9faf6;border:1px solid #77866f;border-radius:3px}
+.certification-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:850px){
+  .award-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .award-featured{padding:14px}
+  .award-gallery-grid{grid-template-columns:1fr;gap:12px}
+  .award-gallery-card{padding:12px}
+  .award-gallery-card .award-certificate{aspect-ratio:4/3}
+  .certification-strip{grid-template-columns:85px minmax(0,1fr);gap:12px;padding:14px}
+  .certification-thumb{width:85px}
+  .certification-date{grid-column:2;justify-self:start}
+}
+
