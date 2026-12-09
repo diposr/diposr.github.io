@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f2">
+  <meta name="description" content="A Business Process Intelligence System case study: diagnosing order-to-delivery performance using synthetic operational data, process analysis, and an interactive dashboard.">
+  <meta property="og:title" content="BPIS Case Study | Dipo Syahid Ramadhan">
+  <meta property="og:description" content="Finding where time accumulates in an order-to-delivery process.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://diposr.github.io/assets/bpis-overview.webp">
+  <title>BPIS Case Study | Dipo Syahid Ramadhan</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-wrap">
+    <a class="wordmark" href="index.html" aria-label="Dipo Syahid Ramadhan home">dipo<span>.</span></a>
+    <nav class="site-nav case-nav" aria-label="Case study navigation">
+      <a href="index.html#work">Selected Work</a>
+      <a href="index.html#about">About</a>
+      <a class="nav-contact" href="https://github.com/diposr" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+    </nav>
+  </div></header>
+  <main id="main">
+    <section class="case-hero section-pad">
+      <div class="container">
+        <a class="back-link" href="index.html#work">← Back to selected work</a>
+        <div class="case-kicker"><span class="case-pill">FLAGSHIP CASE STUDY</span><span>BUSINESS PROCESS INTELLIGENCE</span><span>2026</span></div>
+        <h1>Finding where time<br><span class="serif-accent">gets lost in delivery.</span></h1>
+        <p class="case-lead">A decision-support prototype that investigates order-to-delivery performance for a fictional Indonesian B2B distributor, using process data to surface operational patterns and identify improvement opportunities worth testing.</p>
+        <div class="case-facts">
+          <div><span>PROJECT</span><strong>Business Process Intelligence System (BPIS)</strong></div>
+          <div><span>ROLE</span><strong>Business analysis · Data analysis · Product build</strong></div>
+          <div><span>TOOLS</span><strong>Python · SQL · FastAPI · Next.js</strong></div>
+          <div><span>DATASET</span><strong>2,400 synthetic orders · Jan–Dec 2025</strong></div>
+        </div>
+        <div class="synthetic-notice"><strong>SIMULATED CASE STUDY</strong> NusaDistribusi is fictional. Every dataset and performance figure on this page is synthetic and does not represent a real company or client engagement.</div>
+        <figure class="case-cover">
+          <img src="assets/bpis-overview.webp" alt="BPIS executive overview dashboard showing order delivery KPIs and warehouse performance">
+          <figcaption>Executive Overview — operational decision-support dashboard for the fictional NusaDistribusi case.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-narrative-grid">
+        <div class="case-section-label"><span>01</span><span>THE BUSINESS QUESTION</span></div>
+        <div class="case-copy">
+          <h2>Start with the<br><span class="serif-accent">operational question.</span></h2>
+          <p class="case-lead-small">Where in the order-to-delivery process does time accumulate, and what process changes should be tested to improve on-time delivery reliability?</p>
+          <p>The fictional distributor handles orders across two warehouses and multiple sales channels and carriers. Leadership needs more than a single delivery percentage: teams need to understand which process stages consume time, how performance differs between warehouses, and whether the underlying data is reliable enough to support decisions.</p>
+          <div class="case-scope">
+            <div><strong>2</strong><span>distribution warehouses</span></div>
+            <div><strong>2,400</strong><span>orders in the synthetic dataset</span></div>
+            <div><strong>14,400</strong><span>process events</span></div>
+            <div><strong>6,035</strong><span>order lines</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container">
+        <div class="case-section-label"><span>02</span><span>PERFORMANCE SNAPSHOT</span></div>
+        <div class="case-heading-row">
+          <h2>Make performance<br><span class="serif-accent">measurable.</span></h2>
+          <p>Baseline indicators calculated from the 2025 synthetic order cohort. Each rate shows its numerator and denominator for transparency.</p>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card"><span>ON-TIME DELIVERY</span><strong>86.79%</strong><small>2,083 / 2,400 orders</small></article>
+          <article class="metric-card"><span>AVERAGE ORDER CYCLE</span><strong>80.38 h</strong><small>Median: 71.91 h</small></article>
+          <article class="metric-card"><span>DISPATCH SLA BREACH</span><strong>21.67%</strong><small>520 / 2,400 orders</small></article>
+          <article class="metric-card"><span>UNIT FILL RATE</span><strong>97.10%</strong><small>20,898 / 21,523 units</small></article>
+          <article class="metric-card"><span>PERFECT ORDER RATE*</span><strong>71.79%</strong><small>1,723 / 2,400 orders</small></article>
+          <article class="metric-card"><span>AVERAGE DISPATCH LEAD</span><strong>18.50 h</strong><small>Order-to-dispatch interval</small></article>
+        </div>
+        <p class="metric-footnote">*Perfect order rate is presented as a proxy metric in this prototype. Values are descriptive outputs from simulated data, not business outcomes achieved in production.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-narrative-grid">
+        <div class="case-section-label"><span>03</span><span>PROCESS DIAGNOSIS</span></div>
+        <div class="case-copy">
+          <h2>Look beyond the<br><span class="serif-accent">headline KPI.</span></h2>
+          <p>The order-to-delivery journey was modeled as six events, then translated into stage-level elapsed-time measures to distinguish the time spent in operational queues from the time spent moving an order through the network.</p>
+          <div class="process-flow" aria-label="Order-to-delivery process stages">
+            <span>Order<br>created</span><i>→</i><span>Payment<br>confirmed</span><i>→</i><span>Picking<br>started</span><i>→</i><span>Packed</span><i>→</i><span>Shipped</span><i>→</i><span>Delivered</span>
+          </div>
+          <div class="duration-table">
+            <div class="duration-row duration-head"><span>PROCESS STAGE</span><span>MEAN</span><span>MEDIAN</span></div>
+            <div class="duration-row"><span>Payment confirmation</span><strong>1.60 h</strong><span>1.60 h</span></div>
+            <div class="duration-row"><span>Picking queue</span><strong>8.81 h</strong><span>6.95 h</span></div>
+            <div class="duration-row"><span>Pick &amp; pack</span><strong>3.52 h</strong><span>3.31 h</span></div>
+            <div class="duration-row"><span>Dispatch queue</span><strong>4.57 h</strong><span>4.27 h</span></div>
+            <div class="duration-row"><span>Last-mile transit</span><strong>61.88 h</strong><span>52.97 h</span></div>
+          </div>
+          <div class="insight-note"><strong>Interpretation matters.</strong> Last-mile transit is the longest elapsed stage, but the longest stage is not automatically the root cause. The picking queue's mean–median gap makes it a candidate for further investigation, not proof of a bottleneck.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container">
+        <div class="case-section-label"><span>04</span><span>KEY FINDINGS</span></div>
+        <div class="case-heading-row">
+          <h2>Turn analysis into<br><span class="serif-accent">investigation paths.</span></h2>
+          <p>These are descriptive findings from the synthetic dataset. They highlight where a business analyst should ask the next question—not causal conclusions.</p>
+        </div>
+        <div class="finding-list">
+          <article class="finding-card"><span class="finding-number">A</span><div><h3>Surabaya shows a weaker delivery baseline.</h3><p>WH-SBY records 81.26% on-time delivery, compared with 90.41% at WH-JKT. Its average order cycle is 102.18 hours versus 66.10 hours, while dispatch SLA breach is 43.6% versus 7.3%.</p><small>INVESTIGATION QUESTION — Is the gap associated with order mix, queue aging, carrier handoffs, dispatch capacity, or another operational factor?</small></div><div class="finding-stat"><strong>9.15 pp</strong><span>OTD gap</span></div></article>
+          <article class="finding-card"><span class="finding-number">B</span><div><h3>Queue variability deserves a closer look.</h3><p>Picking queue averages 8.81 hours, while its median is 6.95 hours. This spread suggests that some orders may wait materially longer than a typical order and warrants an order-level aging review.</p><small>INVESTIGATION QUESTION — Which order characteristics and operating conditions appear alongside the longer waits?</small></div><div class="finding-stat"><strong>8.81 h</strong><span>Mean picking queue</span></div></article>
+          <article class="finding-card"><span class="finding-number">C</span><div><h3>Inventory status flags need validation.</h3><p>Quality checks found 148 inconsistent stockout flags across 768 inventory snapshots: 35 false positives and 113 false negatives. The prototype therefore recomputes operational indicators from stock and reorder-point conditions instead of blindly trusting the source flag.</p><small>DATA QUALITY — 0 critical issues, 2 warnings, and 1 informational finding. 27 cross-year promised-delivery records are valid orders, not records to discard.</small></div><div class="finding-stat"><strong>148 / 768</strong><span>Inconsistent flags</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-narrative-grid">
+        <div class="case-section-label"><span>05</span><span>RECOMMENDATIONS TO TEST</span></div>
+        <div class="case-copy">
+          <h2>Move from insight<br><span class="serif-accent">to a testable action.</span></h2>
+          <p>The analysis informs a set of candidate actions. They are proposed experiments for a hypothetical operations team; no improvement or financial impact is claimed as already achieved.</p>
+          <div class="recommendation-list">
+            <article><span>01</span><div><h3>Run a focused Surabaya diagnostic.</h3><p>Compare order mix, picking and dispatch timestamps, carrier handoffs, and operating cut-offs before choosing an intervention.</p><b>Monitor: on-time delivery, dispatch SLA breach, and order cycle time.</b></div></article>
+            <article><span>02</span><div><h3>Introduce picking-queue aging visibility.</h3><p>Review orders by time waiting in queue and test alert thresholds or prioritization rules with an operational team.</p><b>Monitor: queue age distribution, mean and median picking wait.</b></div></article>
+            <article><span>03</span><div><h3>Strengthen inventory data controls.</h3><p>Apply consistent stockout and reorder-pressure rules, surface exceptions, and reconcile monthly snapshot data before decisions are made.</p><b>Monitor: validation exceptions and inventory indicator consistency.</b></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container">
+        <div class="case-section-label"><span>06</span><span>THE DECISION-SUPPORT PRODUCT</span></div>
+        <div class="case-heading-row">
+          <h2>Make the analysis<br><span class="serif-accent">usable by a team.</span></h2>
+          <p>The prototype organizes analysis into five dashboard modules so users can move from an executive summary to process detail, warehouse comparison, order inspection, and data validation.</p>
+        </div>
+        <div class="dashboard-gallery">
+          <figure><img src="assets/bpis-overview.webp" alt="BPIS Executive Overview dashboard with baseline KPIs and key observations"><figcaption><strong>01 — Executive Overview</strong><span>Delivery reliability, fulfillment indicators, and decision prompts.</span></figcaption></figure>
+          <figure><img src="assets/bpis-process-analysis.webp" alt="BPIS Process Analysis with stage duration mean and median charts"><figcaption><strong>02 — Process Analysis</strong><span>Stage-level duration distributions and operational bottleneck candidates.</span></figcaption></figure>
+          <figure><img src="assets/bpis-warehouse.webp" alt="BPIS Warehouse Performance comparison for Jakarta and Surabaya"><figcaption><strong>03 — Warehouse Performance</strong><span>Comparison of on-time delivery and dispatch SLA breach.</span></figcaption></figure>
+          <figure><img src="assets/bpis-order-explorer.webp" alt="BPIS Order Explorer with order search, filters, and order timeline table"><figcaption><strong>04 — Order Explorer</strong><span>Search, filter, and inspect individual order timelines.</span></figcaption></figure>
+          <figure><img src="assets/bpis-data-quality.webp" alt="BPIS Data Quality and Inventory validation summary"><figcaption><strong>05 — Data Quality &amp; Inventory</strong><span>Validation issues and recomputed inventory indicators.</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-narrative-grid">
+        <div class="case-section-label"><span>07</span><span>MY APPROACH &amp; BUILD</span></div>
+        <div class="case-copy">
+          <h2>From problem framing<br><span class="serif-accent">to working prototype.</span></h2>
+          <div class="build-steps">
+            <article><span>01 / DEFINE</span><div><h3>Translate the business question into measures.</h3><p>Set the analytical scope, define the order cohort, map process events, and make KPI calculations explicit.</p></div></article>
+            <article><span>02 / VALIDATE</span><div><h3>Check the underlying operational data.</h3><p>Inspect event completeness, inventory flags, and cross-year delivery promises; document caveats before interpreting results.</p></div></article>
+            <article><span>03 / ANALYZE</span><div><h3>Compare stages and operational segments.</h3><p>Calculate cycle-time distributions, warehouse comparisons, fulfillment metrics, and descriptive findings with denominator transparency.</p></div></article>
+            <article><span>04 / BUILD</span><div><h3>Turn the analysis into a decision-support interface.</h3><p>Develop a FastAPI service and a Next.js dashboard that exposes executive, process, warehouse, order, and data-quality views.</p></div></article>
+          </div>
+          <div class="skills-wrap"><div class="skills-label">CAPABILITIES DEMONSTRATED</div><div class="skills-list"><span>Business problem framing</span><span>KPI definition</span><span>Process analysis</span><span>Data quality assessment</span><span>Requirements thinking</span><span>Dashboard prototyping</span><span>Evidence-based recommendations</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-alt">
+      <div class="container case-narrative-grid">
+        <div class="case-section-label"><span>08</span><span>LIMITATIONS &amp; NEXT VALIDATION</span></div>
+        <div class="case-copy">
+          <h2>Be clear about<br><span class="serif-accent">what the evidence says.</span></h2>
+          <ul class="limitation-list">
+            <li>NusaDistribusi is fictional and all records are synthetic. The figures are not evidence of real company performance or client impact.</li>
+            <li>The current analysis is descriptive. Warehouse differences and queue-time patterns do not establish causality.</li>
+            <li>Recommendations are hypotheses for operational validation and controlled testing, not implemented changes with measured benefits.</li>
+            <li>The dashboard is a prototype. A real deployment would require stakeholder validation, production data governance, access controls, monitoring, and user acceptance testing.</li>
+          </ul>
+          <div class="next-validation"><strong>WHAT I WOULD VALIDATE NEXT</strong><p>Interview warehouse and dispatch stakeholders, validate process definitions against actual SOPs, inspect order-level exceptions, then design a measured pilot with a baseline and agreed success criteria.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="case-contact">
+      <div class="container"><div class="eyebrow">END OF CASE STUDY</div><h2>Curiosity into<br><span class="serif-accent">better questions.</span></h2><p>Interested in business analysis, process improvement, and building technology that helps teams make better decisions.</p><div class="contact-actions"><a class="button button-light" href="https://github.com/diposr" target="_blank" rel="noreferrer">Connect on GitHub <span>↗</span></a><a class="contact-social" href="index.html#work">Back to portfolio ↗</a></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="wordmark" href="index.html">dipo<span>.</span></a><span>Designed &amp; built with curiosity.</span><span>© 2026 Dipo Syahid Ramadhan</span></div></footer>
+</body>
+</html>
