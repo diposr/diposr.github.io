@@ -16,3 +16,45 @@ if (menuToggle && siteNav) {
 }
 const year=document.querySelector('#year');
 if(year) year.textContent=new Date().getFullYear();
+
+// Dark / light theme toggle (preference persisted; initial value set in <head>)
+const themeToggle=document.querySelector('.theme-toggle');
+if(themeToggle){
+  const syncPressed=()=>themeToggle.setAttribute('aria-pressed',String(document.documentElement.getAttribute('data-theme')==='dark'));
+  syncPressed();
+  themeToggle.addEventListener('click',()=>{
+    const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    const meta=document.querySelector('meta[name=theme-color]');
+    if(meta) meta.setAttribute('content',next==='dark'?'#0f110c':'#f6f6f2');
+    try{localStorage.setItem('theme',next);}catch(e){}
+    syncPressed();
+  });
+}
+
+// Scroll-reveal for major content blocks
+const revealTargets=document.querySelectorAll('.hero-copy,.hero-art,.intro-strip-inner,.section-heading,.project-card,.experience-heading,.timeline-item,.recognition-block,.award-card,.award-gallery-card,.certification-strip,.about-grid,.contact-inner');
+if('IntersectionObserver' in window && revealTargets.length){
+  revealTargets.forEach(el=>el.classList.add('reveal'));
+  const revealObserver=new IntersectionObserver((entries,obs)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('is-visible');obs.unobserve(entry.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -7% 0px'});
+  revealTargets.forEach(el=>revealObserver.observe(el));
+}
+
+// Highlight the nav link for the section currently in view
+const navLinks=[...document.querySelectorAll('.site-nav a[href^="#"]')];
+const spiedSections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window && spiedSections.length){
+  const navObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const id='#'+entry.target.id;
+        navLinks.forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')===id));
+      }
+    });
+  },{rootMargin:'-20% 0px -55% 0px'});
+  spiedSections.forEach(s=>navObserver.observe(s));
+}
