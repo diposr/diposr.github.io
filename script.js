@@ -1,5 +1,4 @@
-// Public contact channels are intentionally limited to the verified GitHub profile.
-const portfolioConfig = { github: "https://github.com/diposr" };
+// Public contact channels: email, LinkedIn, and Instagram.
 const menuToggle = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('.site-nav');
 if (menuToggle && siteNav) {
@@ -15,7 +14,5 @@ if (menuToggle && siteNav) {
     menuToggle.setAttribute('aria-label', 'Open navigation');
   }));
 }
-const githubLink=document.querySelector('#github-link');
-if(githubLink) githubLink.href=portfolioConfig.github;
 const year=document.querySelector('#year');
 if(year) year.textContent=new Date().getFullYear();
