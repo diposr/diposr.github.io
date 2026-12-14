@@ -7,7 +7,7 @@ A responsive, minimalist portfolio focused on business analysis, process improve
 - `bpis-case-study.html` — flagship Business Process Intelligence case study
 - `styles.css` — shared responsive visual design and case-study styles
 - `script.js` — mobile navigation and footer year
-- `assets/dipo-portrait.webp` — professional portrait (transparent background; `-600` variant for small screens)
+- `assets/expressions/dipo-*.webp` — illustrated hero portrait in four expressions (focused, smirk, laugh, fingerguns; transparent background, `-600` variants for small screens). Hover shows the smirk; clicking cycles expressions.
 - `assets/bpis-*.webp` — optimized dashboard evidence for the BPIS case study
 - `assets/favicon.svg` and `assets/og-image.svg` — site identity assets
 

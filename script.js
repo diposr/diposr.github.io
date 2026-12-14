@@ -99,3 +99,29 @@ if(deckViewer && typeof deckViewer.showModal==='function'){
     if(Math.abs(dx)>40) show(index+(dx<0?1:-1));
   });
 }
+
+// Hero portrait: hover shows a smirk, each click/tap cycles to another expression
+const portraitToy=document.querySelector('.portrait-toy');
+if(portraitToy){
+  const img=portraitToy.querySelector('img');
+  const hint=document.querySelector('.portrait-hint');
+  const set=name=>{
+    img.srcset=`assets/expressions/dipo-${name}-600.webp 600w, assets/expressions/dipo-${name}.webp 857w`;
+    img.src=`assets/expressions/dipo-${name}.webp`;
+  };
+  const wide=matchMedia('(min-width: 641px)').matches;
+  ['focused','smirk','laugh','fingerguns'].forEach(n=>{const p=new Image();p.src=`assets/expressions/dipo-${n}${wide?'':'-600'}.webp`;});
+  const cycle=['laugh','fingerguns','smirk'];
+  let step=-1,resetTimer=null;
+  const scheduleReset=ms=>{clearTimeout(resetTimer);resetTimer=setTimeout(()=>{set('focused');portraitToy.classList.remove('is-active');step=-1;},ms);};
+  portraitToy.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(resetTimer);if(step<0)set('smirk');}});
+  portraitToy.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')scheduleReset(step<0?0:900);});
+  portraitToy.addEventListener('click',()=>{
+    step=(step+1)%cycle.length; set(cycle[step]);
+    portraitToy.classList.add('is-active');
+    portraitToy.classList.remove('is-pop'); void portraitToy.offsetWidth; portraitToy.classList.add('is-pop');
+    if(hint) hint.classList.add('is-hidden');
+    if(!portraitToy.matches(':hover')) scheduleReset(4000);
+  });
+  portraitToy.addEventListener('animationend',e=>{if(e.animationName==='portrait-pop')portraitToy.classList.remove('is-pop');});
+}
