@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Comment bubbles being classified by an NLP model into hate speech and non-hate speech labels">
+  <rect width="1600" height="1000" fill="#e3e4ee"/>
+  <g font-family="DM Mono, Consolas, monospace" fill="#3a3d5c" font-size="22" letter-spacing="3">
+    <text x="70" y="90">HATE SPEECH DETECTION · NLP</text>
+    <text x="1530" y="90" text-anchor="end">PILPRES 2024</text>
+  </g>
+  <!-- comment stream -->
+  <g>
+    <g transform="translate(110 170)">
+      <rect width="470" height="96" rx="22" fill="#fbfbfe" stroke="#3a3d5c" stroke-opacity=".18" stroke-width="2"/>
+      <circle cx="48" cy="48" r="22" fill="#3a3d5c" fill-opacity=".2"/>
+      <rect x="90" y="30" width="300" height="14" rx="7" fill="#3a3d5c" fill-opacity=".22"/>
+      <rect x="90" y="56" width="220" height="14" rx="7" fill="#3a3d5c" fill-opacity=".14"/>
+    </g>
+    <g transform="translate(160 300)">
+      <rect width="470" height="96" rx="22" fill="#fbfbfe" stroke="#c2413b" stroke-opacity=".55" stroke-width="3"/>
+      <circle cx="48" cy="48" r="22" fill="#c2413b" fill-opacity=".25"/>
+      <rect x="90" y="30" width="330" height="14" rx="7" fill="#c2413b" fill-opacity=".35"/>
+      <rect x="90" y="56" width="180" height="14" rx="7" fill="#c2413b" fill-opacity=".22"/>
+    </g>
+    <g transform="translate(110 430)">
+      <rect width="470" height="96" rx="22" fill="#fbfbfe" stroke="#3a3d5c" stroke-opacity=".18" stroke-width="2"/>
+      <circle cx="48" cy="48" r="22" fill="#3a3d5c" fill-opacity=".2"/>
+      <rect x="90" y="30" width="260" height="14" rx="7" fill="#3a3d5c" fill-opacity=".22"/>
+      <rect x="90" y="56" width="300" height="14" rx="7" fill="#3a3d5c" fill-opacity=".14"/>
+    </g>
+  </g>
+  <!-- tokens to model -->
+  <g fill="none" stroke="#3a3d5c" stroke-width="3" stroke-opacity=".5" stroke-dasharray="8 8">
+    <path d="M650 350 C720 350 730 350 790 350"/>
+  </g>
+  <g font-family="DM Mono, Consolas, monospace" font-size="18" fill="#3a3d5c">
+    <rect x="660" y="250" width="110" height="40" rx="20" fill="#fbfbfe" stroke="#3a3d5c" stroke-opacity=".3"/>
+    <text x="715" y="276" text-anchor="middle">token</text>
+    <rect x="660" y="410" width="110" height="40" rx="20" fill="#fbfbfe" stroke="#3a3d5c" stroke-opacity=".3"/>
+    <text x="715" y="436" text-anchor="middle">clean</text>
+  </g>
+  <!-- model -->
+  <g transform="translate(800 230)">
+    <rect width="260" height="240" rx="36" fill="#23253a"/>
+    <g fill="#a7e57c">
+      <circle cx="70" cy="70" r="12"/><circle cx="70" cy="120" r="12"/><circle cx="70" cy="170" r="12"/>
+      <circle cx="130" cy="95" r="12"/><circle cx="130" cy="145" r="12"/>
+      <circle cx="190" cy="120" r="14"/>
+    </g>
+    <g stroke="#a7e57c" stroke-opacity=".45" stroke-width="2.5">
+      <path d="M70 70L130 95M70 70L130 145M70 120L130 95M70 120L130 145M70 170L130 95M70 170L130 145M130 95L190 120M130 145L190 120"/>
+    </g>
+    <text x="130" y="290" text-anchor="middle" font-family="DM Mono, Consolas, monospace" font-size="20" letter-spacing="3" fill="#3a3d5c">CLASSIFIER</text>
+  </g>
+  <!-- outputs -->
+  <g fill="none" stroke="#3a3d5c" stroke-width="3" stroke-opacity=".5">
+    <path d="M1060 310 C1120 310 1130 260 1190 260"/>
+    <path d="M1060 390 C1120 390 1130 440 1190 440"/>
+  </g>
+  <g font-family="DM Mono, Consolas, monospace" font-size="22" letter-spacing="2">
+    <rect x="1190" y="222" width="300" height="76" rx="38" fill="#c2413b"/>
+    <text x="1340" y="268" text-anchor="middle" fill="#fff">HATE SPEECH</text>
+    <rect x="1190" y="402" width="300" height="76" rx="38" fill="#fbfbfe" stroke="#3a3d5c" stroke-opacity=".3" stroke-width="2"/>
+    <text x="1340" y="448" text-anchor="middle" fill="#3a3d5c">NON-HATE</text>
+  </g>
+  <text x="70" y="820" font-family="Manrope, Segoe UI, Arial, sans-serif" font-weight="800" font-size="64" letter-spacing="-3" fill="#1d1f33">Reading the comment section at scale</text>
+</svg>

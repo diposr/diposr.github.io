@@ -334,3 +334,37 @@ html[data-theme="dark"] .project-card--wide{border-color:var(--line)}
 .org-logo--round img{width:100%;height:100%;object-fit:contain}
 html[data-theme="dark"] .org-logo{border-color:transparent}
 @media(max-width:640px){.timeline-head{flex-direction:column;align-items:flex-start;gap:10px}.org-logo{height:44px}.org-logo--round{width:44px}}
+/* Experience: grouped timeline with dates and bullet points */
+.timeline-group{padding:26px 0 4px;color:var(--muted);font:9px var(--mono);letter-spacing:.14em;border-bottom:1px solid #d3d5ca}
+.experience-content>.timeline-group:first-child{padding-top:0}
+.timeline-date{display:flex;flex-direction:column;gap:6px;line-height:1.4}
+.timeline-date span{color:#a3a69b;font-size:8px}
+.timeline-points{margin:0;padding-left:16px;max-width:520px;color:#71746b;font-size:11px;line-height:1.8}
+.timeline-points li+li{margin-top:4px}
+.timeline-points strong{color:var(--ink);font-weight:800}
+html[data-theme="dark"] .timeline-group{border-color:var(--line)}
+html[data-theme="dark"] .timeline-points{color:#adb0a4}
+html[data-theme="dark"] .timeline-date span{color:#7d8075}
+/* Awards: extra wins and volunteering list */
+.more-recognition{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:24px}
+.more-recognition-col{min-width:0;padding:20px 22px;background:#fafbf7;border:1px solid #d9ddd2;border-radius:4px}
+.more-recognition-col .award-kicker{margin-bottom:14px}
+.more-recognition .recognition-list>div:last-child{border-bottom:0;padding-bottom:0}
+.more-recognition .recognition-list strong{font-size:12px;letter-spacing:-.01em}
+html[data-theme="dark"] .more-recognition-col{background:#1a1d15;border-color:#2c3027}
+@media(max-width:850px){.more-recognition{grid-template-columns:1fr}}
+@media(min-width:641px){.more-recognition .recognition-list>div{grid-template-columns:26px 1fr}.more-recognition .recognition-list em{grid-column:2;margin-top:-6px}}
+/* About: education card */
+.education-card{margin-top:37px;padding-top:21px;border-top:1px solid var(--line)}
+.education-main{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.education-main h3{margin:0 0 6px;font-size:17px;letter-spacing:-.03em;line-height:1.35}
+.about-copy .education-main p{margin:0;font-size:11px;line-height:1.6}
+.education-gpa{flex:none;text-align:right}
+.education-gpa strong{display:block;font-size:34px;line-height:1;letter-spacing:-.05em;color:var(--ink)}
+.education-gpa span{color:#85877e;font:9px var(--mono);letter-spacing:.06em}
+.about-copy .education-note{margin:12px 0 0;font-size:11px;line-height:1.7}
+html[data-theme="dark"] .education-gpa strong{color:#a7e57c}
+@media(max-width:640px){.education-main{flex-direction:column;align-items:flex-start;gap:12px}.education-gpa{text-align:left}}
+/* Last project card spans the row when the grid would leave it alone */
+.project-card--end{border-bottom:0;margin-bottom:0;padding-bottom:18px;padding-top:8px}
+.project-card--end .project-cover{aspect-ratio:16/10}
