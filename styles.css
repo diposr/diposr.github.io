@@ -368,3 +368,8 @@ html[data-theme="dark"] .education-gpa strong{color:#a7e57c}
 /* Last project card spans the row when the grid would leave it alone */
 .project-card--end{border-bottom:0;margin-bottom:0;padding-bottom:18px;padding-top:8px}
 .project-card--end .project-cover{aspect-ratio:16/10}
+/* Contact: five buttons wrap cleanly instead of squeezing */
+.contact-actions{flex-wrap:wrap;gap:12px 14px;max-width:760px;margin-inline:auto}
+.contact-actions .button{white-space:nowrap}
+/* Dark mode: contact section text uses --white, which flips to dark; keep it light */
+html[data-theme="dark"] .contact-section,html[data-theme="dark"] .contact-section h2,html[data-theme="dark"] .button-outline,html[data-theme="dark"] .footer-inner .wordmark{color:#f4f6ee}
