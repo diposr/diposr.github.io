@@ -405,3 +405,5 @@ html[data-theme="dark"] .portrait-frame:after{content:"";display:block;position:
 .portrait-corner-bottom{bottom:26%;right:-6px}
 @media(max-width:640px){.portrait-corner-top{top:4%;left:-4px}.portrait-corner-bottom{bottom:24%;right:-4px}}
 .certification-strip--stacked{margin-top:10px}
+.more-recognition--single{grid-template-columns:1fr}
+@media(min-width:851px){.more-recognition--single .recognition-list{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.more-recognition--single .recognition-list>div{border-bottom:0;padding:0}}
