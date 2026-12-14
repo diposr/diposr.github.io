@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Map-style illustration of a campus ride route between two pickup points">
+  <rect width="1600" height="1000" fill="#e4e8dc"/>
+  <!-- city blocks -->
+  <g fill="#d6dccb">
+    <rect x="60" y="150" width="300" height="190" rx="14"/><rect x="400" y="150" width="240" height="190" rx="14"/>
+    <rect x="60" y="380" width="200" height="260" rx="14"/><rect x="300" y="380" width="340" height="120" rx="14"/>
+    <rect x="300" y="540" width="340" height="100" rx="14"/><rect x="960" y="150" width="280" height="160" rx="14"/>
+    <rect x="1280" y="150" width="260" height="300" rx="14"/><rect x="960" y="350" width="280" height="290" rx="14"/>
+    <rect x="1280" y="490" width="260" height="150" rx="14"/>
+  </g>
+  <rect x="690" y="150" width="220" height="490" rx="110" fill="#c8d8b8"/>
+  <!-- route -->
+  <path d="M230 520 C360 450 520 610 720 470 S1000 260 1180 300 S1380 470 1400 560" fill="none" stroke="#fbfcf8" stroke-width="30" stroke-linecap="round"/>
+  <path d="M230 520 C360 450 520 610 720 470 S1000 260 1180 300 S1380 470 1400 560" fill="none" stroke="#39563b" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/>
+  <!-- pins -->
+  <g>
+    <circle cx="230" cy="520" r="60" fill="#39563b" fill-opacity=".14"/>
+    <circle cx="230" cy="520" r="36" fill="#39563b"/>
+    <text x="230" y="529" text-anchor="middle" font-family="DM Mono, Consolas, monospace" font-size="26" fill="#fbfcf8">A</text>
+    <circle cx="1400" cy="560" r="60" fill="#90ae70" fill-opacity=".3"/>
+    <circle cx="1400" cy="560" r="36" fill="#90ae70"/>
+    <text x="1400" y="569" text-anchor="middle" font-family="DM Mono, Consolas, monospace" font-size="26" fill="#1e2b1b">B</text>
+  </g>
+  <!-- vehicle chip -->
+  <g transform="translate(720 470)">
+    <rect x="-110" y="-120" width="220" height="74" rx="37" fill="#1b1e1a"/>
+    <text x="0" y="-74" text-anchor="middle" font-family="DM Mono, Consolas, monospace" font-size="22" letter-spacing="2" fill="#a7e57c">ETA 4 MIN</text>
+    <circle r="20" fill="#1b1e1a" stroke="#a7e57c" stroke-width="6"/>
+  </g>
+  <g font-family="DM Mono, Consolas, monospace" fill="#344434" font-size="22" letter-spacing="3">
+    <text x="70" y="90">ANTAR VETERAN · CAMPUS MOBILITY</text>
+    <text x="1530" y="90" text-anchor="end">UPNVJ</text>
+    <text x="800" y="410" text-anchor="middle" opacity=".7">CAMPUS</text>
+  </g>
+  <text x="70" y="820" font-family="Manrope, Segoe UI, Arial, sans-serif" font-weight="800" font-size="64" letter-spacing="-3" fill="#1b1e1a">Rides built around students</text>
+</svg>

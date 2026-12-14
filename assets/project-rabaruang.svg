@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Cartesian graph with sound waves and touch points representing audio-haptic exploration">
+  <defs>
+    <pattern id="g" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#21483b" stroke-opacity=".12" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="#d8e6de"/>
+  <g font-family="DM Mono, Consolas, monospace" fill="#203b32" font-size="22" letter-spacing="3">
+    <text x="70" y="90">RABARUANG · AUDIO-HAPTIC GRAPHS</text>
+    <text x="1530" y="90" text-anchor="end">STEM ACCESS</text>
+  </g>
+  <!-- graph -->
+  <g transform="translate(160 160)">
+    <rect width="600" height="480" fill="url(#g)"/>
+    <path d="M0 0V480H600" fill="none" stroke="#1e3930" stroke-width="4"/>
+    <text x="-30" y="0" font-family="DM Mono, Consolas, monospace" font-size="26" fill="#1e3930">y</text>
+    <text x="615" y="505" font-family="DM Mono, Consolas, monospace" font-size="26" fill="#1e3930">x</text>
+    <path d="M40 420 L560 80" stroke="#527e68" stroke-width="6" stroke-linecap="round"/>
+    <g fill="#315c48">
+      <circle cx="120" cy="368" r="14"/><circle cx="240" cy="289" r="14"/><circle cx="360" cy="211" r="14"/><circle cx="480" cy="132" r="14"/>
+    </g>
+    <circle cx="360" cy="211" r="34" fill="none" stroke="#315c48" stroke-width="3" stroke-opacity=".5"/>
+    <circle cx="360" cy="211" r="56" fill="none" stroke="#315c48" stroke-width="2" stroke-opacity=".25"/>
+  </g>
+  <!-- sound waves -->
+  <g fill="none" stroke="#315c48" stroke-linecap="round">
+    <path d="M900 400 q30 -80 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke-width="6"/>
+    <path d="M900 400 q30 -40 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke-width="3" stroke-opacity=".45"/>
+  </g>
+  <!-- tone bars -->
+  <g fill="#315c48">
+    <rect x="900" y="540" width="40" height="60" rx="8" fill-opacity=".4"/>
+    <rect x="960" y="510" width="40" height="90" rx="8" fill-opacity=".55"/>
+    <rect x="1020" y="475" width="40" height="125" rx="8" fill-opacity=".7"/>
+    <rect x="1080" y="440" width="40" height="160" rx="8" fill-opacity=".85"/>
+    <rect x="1140" y="500" width="40" height="100" rx="8" fill-opacity=".55"/>
+  </g>
+  <g font-family="DM Mono, Consolas, monospace" fill="#203b32" font-size="20" letter-spacing="3">
+    <text x="1220" y="580">PITCH ↑ AS y ↑</text>
+  </g>
+  <text x="70" y="820" font-family="Manrope, Segoe UI, Arial, sans-serif" font-weight="800" font-size="64" letter-spacing="-3" fill="#17302a">Hear the graph. Feel the line.</text>
+</svg>
