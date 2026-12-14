@@ -33,7 +33,7 @@ if(themeToggle){
 }
 
 // Scroll-reveal for major content blocks
-const revealTargets=document.querySelectorAll('.hero-copy,.hero-art,.intro-strip-inner,.section-heading,.project-card,.experience-heading,.timeline-item,.recognition-block,.award-card,.award-gallery-card,.certification-strip,.about-grid,.contact-inner');
+const revealTargets=document.querySelectorAll('.hero-copy,.hero-art,.intro-strip-inner,.section-heading,.project-card,.experience-heading,.timeline-item,.recognition-block,.award-card,.award-gallery-card,.certification-strip,.deck-card,.about-grid,.contact-inner');
 if('IntersectionObserver' in window && revealTargets.length){
   revealTargets.forEach(el=>el.classList.add('reveal'));
   const revealObserver=new IntersectionObserver((entries,obs)=>{
@@ -57,4 +57,45 @@ if('IntersectionObserver' in window && spiedSections.length){
     });
   },{rootMargin:'-20% 0px -55% 0px'});
   spiedSections.forEach(s=>navObserver.observe(s));
+}
+
+// Pitch deck viewer: slides are pre-rendered WebP images in assets/decks/<slug>/NN.webp
+const deckViewer=document.querySelector('.deck-viewer');
+if(deckViewer && typeof deckViewer.showModal==='function'){
+  const img=deckViewer.querySelector('.deck-viewer-img');
+  const titleEl=deckViewer.querySelector('.deck-viewer-title');
+  const countEl=deckViewer.querySelector('.deck-viewer-count');
+  const bar=deckViewer.querySelector('.deck-viewer-progress span');
+  const prev=deckViewer.querySelector('.deck-prev');
+  const next=deckViewer.querySelector('.deck-next');
+  let deck='',total=0,index=0,title='';
+  const src=i=>`assets/decks/${deck}/${String(i+1).padStart(2,'0')}.webp`;
+  const show=i=>{
+    index=Math.max(0,Math.min(total-1,i));
+    img.src=src(index);
+    img.alt=`${title}, slide ${index+1} of ${total}`;
+    countEl.textContent=`${String(index+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
+    bar.style.width=`${(index+1)/total*100}%`;
+    prev.disabled=index===0; next.disabled=index===total-1;
+    if(index+1<total) new Image().src=src(index+1);
+  };
+  document.querySelectorAll('.deck-cover[data-deck]').forEach(btn=>btn.addEventListener('click',()=>{
+    deck=btn.dataset.deck; total=+btn.dataset.count; title=btn.dataset.title;
+    titleEl.textContent=title; show(0); deckViewer.showModal();
+  }));
+  prev.addEventListener('click',()=>show(index-1));
+  next.addEventListener('click',()=>show(index+1));
+  deckViewer.querySelector('.deck-viewer-close').addEventListener('click',()=>deckViewer.close());
+  deckViewer.addEventListener('click',e=>{if(e.target===deckViewer) deckViewer.close();});
+  deckViewer.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){e.preventDefault();show(index+1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();show(index-1);}
+  });
+  let startX=null;
+  img.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;},{passive:true});
+  img.addEventListener('touchend',e=>{
+    if(startX===null) return;
+    const dx=e.changedTouches[0].clientX-startX; startX=null;
+    if(Math.abs(dx)>40) show(index+(dx<0?1:-1));
+  });
 }
