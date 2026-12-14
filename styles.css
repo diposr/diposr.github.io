@@ -373,3 +373,34 @@ html[data-theme="dark"] .education-gpa strong{color:#a7e57c}
 .contact-actions .button{white-space:nowrap}
 /* Dark mode: contact section text uses --white, which flips to dark; keep it light */
 html[data-theme="dark"] .contact-section,html[data-theme="dark"] .contact-section h2,html[data-theme="dark"] .button-outline,html[data-theme="dark"] .footer-inner .wordmark{color:#f4f6ee}
+/* Hero portrait: transparent cut-out layered over sage circle and orbits */
+.portrait-frame{width:min(86%,400px);background:linear-gradient(180deg,#e3e9dc 0%,#d3ddcb 100%);border:1px solid #c4cfbd;border-radius:6px}
+.portrait-frame:before{display:block;z-index:0;width:82%;left:9%;top:10%;background:#bccdb0;opacity:1}
+.portrait-frame:after{display:none}
+.portrait-orbit{display:block;z-index:1;border-color:#516c4d40}
+.portrait-image{z-index:2;top:auto;bottom:0;height:92%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 30px rgba(32,43,28,.18))}
+.portrait-corner{z-index:3}
+html[data-theme="dark"] .portrait-frame{background:linear-gradient(180deg,#262a20 0%,#1d2018 100%);border-color:#33382c}
+html[data-theme="dark"] .portrait-frame:before{background:#34402c}
+html[data-theme="dark"] .portrait-orbit{border-color:#a7e57c30}
+@media(max-width:640px){.portrait-frame{width:min(78%,300px)}}
+html[data-theme="dark"] .button-dark:hover{background:#cfd6c2;color:#1a1d15}
+/* Hero portrait v2: illustrated cut-out with no box, blends into the page */
+.hero-art.portrait-wrap,html[data-theme="dark"] .hero-art.portrait-wrap{background:transparent;overflow:visible}
+.portrait-frame,html[data-theme="dark"] .portrait-frame{background:transparent;border:0;border-radius:0;overflow:visible;width:min(92%,430px)}
+.portrait-frame:before,html[data-theme="dark"] .portrait-frame:before{display:none}
+.portrait-orbit{border-color:#516c4d33}
+html[data-theme="dark"] .portrait-orbit{border-color:#a7e57c26}
+.portrait-image{height:100%;filter:none;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
+.portrait-corner-top{top:22%;left:-4px}
+.portrait-corner-bottom{bottom:16%;right:-4px}
+.portrait-image{-webkit-mask-image:radial-gradient(ellipse 62% 78% at 50% 34%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 78% at 50% 34%,#000 62%,transparent 100%)}
+html[data-theme="dark"] .portrait-frame:after{content:"";display:block;position:absolute;z-index:0;left:14%;top:4%;width:72%;height:62%;bottom:auto;border-radius:50%;background:radial-gradient(closest-side,rgba(167,229,124,.16),transparent)}
+/* Hero portrait v3: anime illustration — clean silhouette, fade only the cropped bottom */
+.portrait-frame{aspect-ratio:7/10}
+.portrait-image{height:100%;-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 84%,transparent 100%)}
+.portrait-corner-top{top:30%;left:-10px}
+.portrait-corner-bottom{bottom:30%;right:-10px}
+.portrait-corner-top{top:6%;left:0}
+.portrait-corner-bottom{bottom:26%;right:-6px}
+@media(max-width:640px){.portrait-corner-top{top:4%;left:-4px}.portrait-corner-bottom{bottom:24%;right:-4px}}
