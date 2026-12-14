@@ -404,3 +404,4 @@ html[data-theme="dark"] .portrait-frame:after{content:"";display:block;position:
 .portrait-corner-top{top:6%;left:0}
 .portrait-corner-bottom{bottom:26%;right:-6px}
 @media(max-width:640px){.portrait-corner-top{top:4%;left:-4px}.portrait-corner-bottom{bottom:24%;right:-4px}}
+.certification-strip--stacked{margin-top:10px}
