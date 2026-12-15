@@ -455,3 +455,5 @@ html[data-theme="dark"] .deck-info p{color:#a3a69b}
 @keyframes portrait-hint{0%,100%{transform:translateY(0) rotate(4deg)}50%{transform:translateY(-4px) rotate(-2deg)}}
 @media(max-width:640px){.portrait-hint{top:6%;right:0}}
 @media(prefers-reduced-motion:reduce){.portrait-toy,.portrait-hint{animation:none}}
+/* Pitch decks: 2 lead cards + 4 compact cards per row */
+@media(min-width:851px){.deck-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.deck-card{grid-column:span 3}.deck-card--lead{grid-column:span 6}.deck-card:not(.deck-card--lead) .deck-info h3{font-size:15px}.deck-card:not(.deck-card--lead) .deck-info p{font-size:10.5px}}
