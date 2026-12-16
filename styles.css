@@ -457,3 +457,7 @@ html[data-theme="dark"] .deck-info p{color:#a3a69b}
 @media(prefers-reduced-motion:reduce){.portrait-toy,.portrait-hint{animation:none}}
 /* Pitch decks: 2 lead cards + 4 compact cards per row */
 @media(min-width:851px){.deck-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.deck-card{grid-column:span 3}.deck-card--lead{grid-column:span 6}.deck-card:not(.deck-card--lead) .deck-info h3{font-size:15px}.deck-card:not(.deck-card--lead) .deck-info p{font-size:10.5px}}
+
+/* BPIS repo links */
+.project-link+.project-link{margin-left:22px}
+.case-repo-link{margin-top:24px}
